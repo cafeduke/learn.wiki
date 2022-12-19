@@ -1,8 +1,6 @@
-# Namespace
-
 Namespaces are used to group resources inside a K8s cluster. Like any namespace it avoids name conflict.
 
-## Built-in namespaces
+# Built-in namespaces
 
 By default K8s provides the following namespaces
 
@@ -14,7 +12,7 @@ By default K8s provides the following namespaces
 | kube-node-lease      | A recent addition. Holds information about heartbeat of nodes indicating availability. |
 | default              | This is the namespace used when none is specified.           |
 
-## Custom namespace
+# Custom namespace
 
 Various K8s components (Deployments, ConfigMap, Secret) can be grouped under a custom namespace by specifying the name of the namespace in `metadata.namespace`
 
@@ -28,7 +26,7 @@ data:
   ...
 ```
 
-## Use of namespace
+# Use of namespace
 
 - **Avoid Cluttering:** Group components into namespaces based on functionality. Eg: Database, Monitoring, LB, Logging
 - **Multiple teams using same cluster:** Avoid accidental overwriting of components having same name.
@@ -36,7 +34,7 @@ data:
 - **Blue-Green Deployment:** Similar to staging and development. Blue is environment under development and green is the current environment.
 - **Limit access and resources via namespace**: Configure access such that, members of projectA-namespace, for example, cannot access components in projectB-namespace.  Provide resource quota (CPU, RAM, Storage) per namespace. This way one team will not hog most resources of the K8s cluster.
 
-## Sharing between namespaces
+# Sharing between namespaces
 
 One namespace cannot refer to most components (ConfigMap, Secret) in another namespace
 
@@ -93,7 +91,7 @@ data:
   db_url: mysql-service.db-namespace
 ```
 
-## Global Components
+# Global Components
 
 Global components cannot be confined to a namespace. Example of such components are as follows
 
@@ -108,7 +106,7 @@ Global components cannot be confined to a namespace. Example of such components 
 > kubectl api-resources --namespaced=true
 ```
 
-## Kubectl and namespace
+# Kubectl and namespace
 
 By default, `kubectl`  will list components in the `default` namespace. For `kubectl` to work with custom namespace use the `-n` option of `kubectl`  as shown below.
 
