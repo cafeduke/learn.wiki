@@ -1,5 +1,3 @@
-# Helm
-
 Helm is used in a couple of ways in K8s
 
 ## Helm as package manager
