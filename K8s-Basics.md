@@ -16,13 +16,13 @@ The rise of micro-services required an environment where each service/applicatio
 
 | Term             | Detail                                                       |
 | ---------------- | ------------------------------------------------------------ |
-| Node             | A Kubernetes Node is any Linux host $$-$$ VM, bare metal or even private/public cloud instance. |
+| Node             | A Kubernetes Node is any Linux host -- VM, bare metal or even private/public cloud instance. |
 | Pod              | Smallest unit of K8s that provides abstraction over container. A pod is for K8s as container is for Docker. K8s is **not** coupled with Docker. <br />K8s provides an abstraction so that user interacts with K8s layer and doesn't need to directly interact with the container provider. Docker can be replaced with any other container runtime that meets the spec. |
 | K8s Cluster      | Used interchangeably as just Kubernetes, is made up of master and worker nodes. |
 | Microservice App | A microservice app is an application made up several independent parts called **services.**. The services work together to create a meaningful application. |
 | K8s Master Node  | A collection of services that make up the control panel and are in-charge of the K8s cluster. Master schedules apps, monitors worker nodes, implements changes and responds to events. |
 | K8s Worker Node  | The app services run on the K8s worker node or just node.    |
-| Deployment       | A YAML manifest file that answers (A) What the app needs? (B) Scale $$-$$ How many replica apps? |
+| Deployment       | A YAML manifest file that answers (A) What the app needs? (B) Scale -- How many replica apps? |
 
 # Core components
 
