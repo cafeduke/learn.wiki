@@ -1,5 +1,3 @@
-# Ingress
-
 Consider a simple K8s cluster with a deployment and service (See  [K8s/01-basic](K8s/01-basic) project for example). Here, the service is exposed to external request by configuring the `type: LoadBalancer` and exposing `nodePort: 30000`. The service was accessed using the NodeIP (minikube ip)
 
 Ideally a K8s cluster must be as follows
@@ -8,7 +6,7 @@ Ideally a K8s cluster must be as follows
 - The service should be accessible via a domain name
 - The service should be accessible via HTTPS protocol
 
-## Ingress Component
+# Ingress Component
 
 Ingress provides routing rules and is the entry point into the K8s cluster.
 
@@ -34,7 +32,7 @@ spec:
               servicePort: 8080
 ```
 
-## Ingress Controller
+# Ingress Controller
 
 An Ingress Component is not enough for the Ingress routing rules to work. We also need an **Ingress Controller**.
 
@@ -46,7 +44,7 @@ An Ingress Component is not enough for the Ingress routing rules to work. We als
 
 
 
-## External Cloud LB deployment
+# External Cloud LB deployment
 
 This is the typical deployment of a K8s cluster.
 
@@ -85,7 +83,7 @@ flowchart RL
 
 
 
-## External Proxy Server deployment
+# External Proxy Server deployment
 
 The deployment uses an external proxy server
 
@@ -119,9 +117,9 @@ flowchart RL
   classDef ctl     fill:#8c6400,color:white,stroke:#b47800;
 ```
 
-## MiniKube deployment
+# MiniKube deployment
 
-### Enable Ingress Controller
+## Enable Ingress Controller
 
 ```bash
 # Automatically starts the K8s-Nginx implementation of Ingress Controller
@@ -146,9 +144,9 @@ ingress-nginx-controller-5959f988fd-76rbx   1/1     Running     0          4m3s
 
 ```
 
-## Dashboard for K8s
+# Dashboard for K8s
 
-### Enable dashboard
+## Enable dashboard
 
 ```bash
 > minikube dashboard
@@ -169,7 +167,7 @@ kubernetes-dashboard        ClusterIP   10.109.91.91     <none>        80/TCP   
 
 ```
 
-### Configure Ingress
+## Configure Ingress
 
 ```yaml
 ##
@@ -201,7 +199,7 @@ spec:
               servicePort: 80
 ```
 
-### Apply Ingress Component
+## Apply Ingress Component
 
 ```bash
 > kubectl apply -f myapp-ingress.yml
@@ -216,7 +214,7 @@ spec:
 http://my.k8s.com
 ```
 
-## Default back-end
+# Default back-end
 
 Ingress has an attribute called `Default backend` that maps to a service named `default-http-backend:80`. Any request that Ingress receives that does not match any routing rule shall be directed here. This can be used to provide a custom error page.
 
@@ -239,9 +237,9 @@ spec:
       targetPort: 8080
 ```
 
-## Ingress routing use-cases
+# Ingress routing use-cases
 
-### Path prefix based routing
+## Path prefix based routing
 
 - Here `http://myapp.com/prefix1` shall route the request to Service `prefix1-service`
 - Here `http://myapp.com/prefix2` shall route the request to Service `prefix2-service`
@@ -267,7 +265,7 @@ spec:
 
 ```
 
-### Sub-domain based routing
+## Sub-domain based routing
 
 Here the prefix is part of the domain.
 
@@ -293,9 +291,9 @@ spec:
 
 ```
 
-## Ingress TLS Certificates
+# Ingress TLS Certificates
 
-### Ingress Config
+## Ingress Config
 
 ```yaml
 ##
@@ -324,7 +322,7 @@ spec:
               servicePort: 8080
 ```
 
-### TLS Certificate secret component
+## TLS Certificate secret component
 
 > The secret has to be created in the same namespace as the Ingress component
 
