@@ -1,6 +1,6 @@
 Helm is used in a couple of ways in K8s
 
-## Helm as package manager
+# Helm as package manager
 
 Helm is a package manager for K8s cluster
 
@@ -8,7 +8,7 @@ Helm is a package manager for K8s cluster
 - Download YAML files from central repository.
 - Package, upload and share YAML files for various standard use-cases.
 
-### Helm Charts
+## Helm Charts
 
 - Lets say, we want to use `ElasticStack` for logging. This requires wiring several components such as `Stateful Set`, `ConfigMap`, `Secert`  and `Services`. Since `ElasticStack` is popular and logging is a frequently required use-case, several people will need the same.
 - A reusable bundle of YAML files, shared at a centralised repository, that configures `ElasticStack` is useful for many.
@@ -18,7 +18,7 @@ Helm is a package manager for K8s cluster
 - Helm charts exists for monitoring Apps like Promotheus
 - Look out for helm charts in https://artifacthub.io/
 
-## Helm as templating engine
+# Helm as templating engine
 
 Consider a K8s cluster running several microservices.
 
@@ -26,7 +26,7 @@ Consider a K8s cluster running several microservices.
 - We could have a **template** YAML file with **placeholders**. The actual YAML can be dynamically generated from a file having values (Data Factory design pattern)
 - This is reduce the overhead of user in duplicating YAML files.
 
-### YAML template file
+## YAML template file
 
 ```yaml
 apiVersion: v1
@@ -40,7 +40,7 @@ spec:
     - port: {{ .Values.container.port }}
 ```
 
-### YAML value file
+## YAML value file
 
 ```yaml
 ##
@@ -57,7 +57,7 @@ container:
 > Values is an object created based on the values.yml file.
 > Template YAML is especially useful in CI-CD where the build pipeline will only have the template file and values can be replaced on the fly.
 
-## Same App deployed across different environment
+# Same App deployed across different environment
 
 Consider a deployment where we have Dev, Stage and Prod K8s clusters using the the same YAML files.
 
@@ -97,7 +97,7 @@ flowchart TB
 
 **Solution:** Generate a custom Helm chart with all YAML files.  Redeploy the same in different clusters.
 
-## Helm Chart Structure
+# Helm Chart Structure
 
 ```bash
 mychart/             # Name of the chart
@@ -107,9 +107,9 @@ mychart/             # Name of the chart
   templates/       # Template files
 ```
 
-## Install helm chart
+# Install helm chart
 
-### Install with default values
+## Install with default values
 
 ```bash
 helm install <chartname>
@@ -120,7 +120,7 @@ helm install <chartname>
 - The template files from `/templates` shall be replaced with values in `values.yml`
 - This is produce valid K8s YAML ready to be deployed
 
-### Install with custom values
+## Install with custom values
 
 | mychart/values.yml                                | my-values.yml | .Values object                                    |
 | ------------------------------------------------- | ------------- | ------------------------------------------------- |
@@ -131,6 +131,6 @@ helm install <chartname>
 helm install --values=my-values.yml mychart
 ```
 
-## Tiller
+# Tiller
 
 Helm version 3.0 **removes Tiller support** due to security concerns. Tiller was a server that had access to cluster where the YAML versions could be stored and rolledback.
