@@ -6,6 +6,8 @@
 * [Namespace][c05]
 * [Ingress][c06]
 * [Helm][c07]
+* [Volumes][c08]
+* [StatefulSet][c09]
 
 [c01]: https://github.com/cafeduke/learn/wiki/K8s-Basics
 [c02]: https://github.com/cafeduke/learn/wiki/Architecture
@@ -14,3 +16,5 @@
 [c05]: https://github.com/cafeduke/learn/wiki/K8s-Namespace
 [c06]: https://github.com/cafeduke/learn/wiki/K8s-Ingress
 [c07]: https://github.com/cafeduke/learn/wiki/K8s-Helm
+[c08]: https://github.com/cafeduke/learn/wiki/K8s-Volumes
+[c09]: https://github.com/cafeduke/learn/wiki/K8s-StatefulSet
