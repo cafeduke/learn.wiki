@@ -1,3 +1,5 @@
+
+
 | Stateless Application                                        | Stateful Application                                         |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | Do not keep track of data or previous interactions.          | Do keep track of data or previous interactions.              |
@@ -15,14 +17,14 @@
 
 Consider stateful app such as MySQL database pods. A typical deployment will be as follows
 
-**Deployment**
+### StatefulSet
 
 - Each pod gets its own replica of the database that is on its own `Persistent Volume`
 - Only one pod shall have the master **status** others shall be slave (Therefore not all pods are identical)
 - Only the master shall have both read/write access
 - Slaves shall have only read access
 
-**Working**
+### Working
 
 - Every time a master modifies its database, the replica databases have to be updated (synchronized with master)
 - A scale down request will not randomly delete a pod -- The slave with highest **ordinal** (index) shall be deleted first.
@@ -60,4 +62,3 @@ flowchart TB
 >
 > - Accessibility -- PV shall persist even if the entire cluster gets destroyed 
 > - Data synchronization -- The data sync between PVs
-
