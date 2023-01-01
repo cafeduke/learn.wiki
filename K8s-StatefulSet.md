@@ -1,4 +1,4 @@
-
+# Stateless Vs Stateful
 
 | Stateless Application                                        | Stateful Application                                         |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
@@ -13,18 +13,18 @@
 
 > A StatefulSet maintains the sticky identity of the pod -- Replaced pod gets the **same** identity
 
-## Stateful workflow
+# Stateful workflow
 
 Consider stateful app such as MySQL database pods. A typical deployment will be as follows
 
-### StatefulSet
+## StatefulSet
 
 - Each pod gets its own replica of the database that is on its own `Persistent Volume`
 - Only one pod shall have the master **status** others shall be slave (Therefore not all pods are identical)
 - Only the master shall have both read/write access
 - Slaves shall have only read access
 
-### Working
+## Working
 
 - Every time a master modifies its database, the replica databases have to be updated (synchronized with master)
 - A scale down request will not randomly delete a pod -- The slave with highest **ordinal** (index) shall be deleted first.
