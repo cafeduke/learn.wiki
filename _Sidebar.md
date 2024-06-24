@@ -10,7 +10,7 @@
 * [StatefulSet][c09]
 
 [c01]: https://github.com/cafeduke/learn/wiki/K8s-Basics
-[c02]: https://github.com/cafeduke/learn/wiki/Architecture
+[c02]: https://github.com/cafeduke/learn/wiki/K8s-Architecture
 [c03]: https://github.com/cafeduke/learn/wiki/K8s-Single-Node-Cluster-with-Minikube
 [c04]: https://github.com/cafeduke/learn/wiki/K8s-Deployments
 [c05]: https://github.com/cafeduke/learn/wiki/K8s-Namespace
