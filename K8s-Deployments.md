@@ -11,7 +11,7 @@ flowchart TB
 ```
 
 
-The [K8s/01-basic](K8s/01-basic) project details the following concepts
+The [K8s/01-basic](https://github.com/cafeduke/learn/tree/master/K8s/01-basic) project details the following concepts
 
 - Deployment, replicas, pods and service
 - Accessing via Node IP, internal Service IP and Pod IP
