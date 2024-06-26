@@ -1,17 +1,18 @@
 # Why Service?
+## Requirement
 * Each Pod gets its own IP in K8s
 * Pods are ephemeral -- destroyed frequently -- just relocated for better distribution
 * Pod IP cannot be relied on
 * A service lifecycle is independent of Pod. 
 * A service (Internal Service) has an IP and port
 
-Service provides 
+## Service provides 
 * Stable IP address for the entire Deployment (replicas of Pods)
 * Load balancing across pods
 * Inter pod communication -- Pods communicate with each other via service
   * Let's say Service-A is front-ending a replica of 3 Pods (Pod-A1, Pod-A2 and Pod-A3)
   * Let's say Service-B is front-ending to a replica of 2 Pods (Pod-B1 and Pod-B2)
-  * Communication : Pod-A1 --> Service-A --> Service-B --> Pod-B1
+  * Communication : Pod-A1 --> Service-B --> Pod-B1
 * External request
   * An external request (from Ingress) reaches the Service and is then routed to a Pod
 
@@ -37,11 +38,13 @@ if (listPodTag.containsAll(listServiceTag))
 * Answer: The service defines `spec.ports.targetPort`
 
 ## End-to-end routing
-* Service gets request from Ingress
+* Browser sends request to Ingress
+* Ingress routes request to Service based on configured routing rules
 * Service looks at all its tags `spec.selector`
 * Service picks Pods having ALL the tags 
 * Service picks a Pod based on load balancing (Service is a built-in load balancer)
 * Service sends the request to the Pod at the port configured in `spec.ports.targetPort`
+* Service's `spec.ports.targetPort` must match the Deployments `spec.template.spec.containers.containerPort`
 
 # K8s endpoint object
 * For every service K8s creates an endpoint object with the same name
