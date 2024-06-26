@@ -6,6 +6,28 @@
 * A service lifecycle is independent of Pod. 
 * A service (Internal Service) has an IP and port
 
+## Structure
+* A service has a name `metadata.name`
+* A service has a type `spec.type` which could be one among ClusterIP, LoadBalancer, Headless or NodePort
+* A service defines one or more set of ports `spec.ports` as follows
+
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: httpd-service
+spec:
+  selector:
+    app: httpd
+  type: LoadBalancer
+  ports:
+    - protocol: TCP    
+      name: lb-port             # Optional if only one set of ports are defined      
+      port: 8080                # Listen port of the service. Ingress is configured to route request to this port
+      targetPort: 80            # Origin server port. Service shall send request to a Pod at this port 
+      nodePort: 30000           # Port exposed for external browser request (Testing only)
+```
+
 ## Service provides 
 * Stable IP address for the entire Deployment (replicas of Pods)
 * Load balancing across pods
@@ -52,13 +74,19 @@ if (listPodTag.containsAll(listServiceTag))
 * Get details on the endpoints using `kubectl get endpoints`
 * When Pod is recreated the object is updated
 
+# Multi-port Services
+* A Pod can have multiple containers each providing its own containerPort
+* Example: Pod has two containers namely mongo-db-app and mongo-db-exporter
+* mongo-db-app servers database requests. mongo-db-exporter servers logs
+* We want the Deployment to handle two types of clients -- (1) DB clients (2) Log clients
+* This is achieved by creating a Service with to set of ports `spec.ports`
+* When two or more set of ports are created, each set must have a unique name `spec.ports.name`
+
 # Types of K8s Services
 * ClusterIP Service   (default)
 * Headless Service
 * NotePort Service
 * LoadBalancer Service
-
-
 
 # Cluster IP
 * Ingress routing rules will configure the target service name and service port to route the request
