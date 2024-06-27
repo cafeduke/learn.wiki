@@ -3,13 +3,13 @@
 * Each Pod gets its own IP in K8s
 * Pods are ephemeral -- destroyed frequently -- just relocated for better distribution
 * Pod IP cannot be relied on
-* A service lifecycle is independent of Pod. 
-* A service (Internal Service) has an IP and port
+* A service lifecycle is independent of Pod. While Pod get destroyed and recreated with new IP. Service's IP persists.
+* A service (Internal Service) has an IP and one-or-more ports. (At each port the service can handle different types of client)
 
 ## Structure
 * A service has a name `metadata.name`
-* A service has a type `spec.type` which could be one among ClusterIP, LoadBalancer, Headless or NodePort
-* A service defines one or more set of ports `spec.ports` as follows
+* A service has a type `spec.type` which could be one among ClusterIP (default), LoadBalancer, or NodePort
+* A service defines attributes (Eg: name,port,targetPort) under `spec.ports` element
 
 ```yaml
 apiVersion: v1
@@ -60,9 +60,10 @@ if (listPodTag.containsAll(listServiceTag))
 
 ## End-to-end routing
 * Browser sends request to Ingress
+* Ingress resides inside the K8s cluster and acts as **single point of entry** into the K8s cluster
 * Ingress routes request to Service based on configured routing rules
 * Service looks at all its tags `spec.selector`
-* Service picks Pods having ALL the tags 
+* Service picks Pods having ALL the tags
 * Service picks a Pod based on load balancing (Service is a built-in load balancer)
 * Service sends the request to the Pod at the port configured in `spec.ports.targetPort`
 * Service's `spec.ports.targetPort` must match the Deployments `spec.template.spec.containers.containerPort`
@@ -99,11 +100,48 @@ if (listPodTag.containsAll(listServiceTag))
 * Ingress routing rules will configure the target service name and service port to route the request
 
 # Headless Service
-* In case of Stateful Pods, there is a need for Pod-to-Pod communication bypassing Service
+
+## Why is there sometimes a need for pod-to-pod communication?
+* In case of Stateful Pods, there arises a need for Pod-to-Pod communication bypassing Service
 * Pod replicas are not identical in Stateful Pods 
   * DB pods are example for Stateful pods
   * Each DB pod will have its own persistent storage
   * Only master Stateful pod can write to DB, the worker pod cannot
   * When a new worker pod is created, the data needs to sync from latest created worker pod
+* In case of ClusterIP services, a DNS lookup for the service will return the IP of the service
+* The service is made Headless by configuring `spec.clusterIP` as `None`
+
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongodb-service-headless
+spec:
+  clusterIP: None                  # Note that the ClusterIP is 'None'
+  selector: 
+    app: mongodb
+  ports:
+    - protocol: TCP
+      port: 27017
+      targetPort: 27017
+```
+* A DNS lookup of the headless service will return IP address of ALL the pods
+* A pod can then pick the specific IP address of the Pod it wants to sync with
+
+## ClusterIP service and Headless service can exist together
+* The ClusterIP service (Eg: mongodb-service) handles the DB client requests
+* The Headless service (Eg: mongodb-service-headless) handles inter-pod requests (like data sync)
+
+# NodePort Service
+The default service (ClusterIP) makes the service accessible only within the K8s cluster. The node is not exposed to external traffic directly. External traffic will have to pass through Ingress.
+
+* The NodePort service is defined by configuring `spec.type` as `NodePort`
+* Worker node are exposed to to external traffic at `spec.ports.nodePort`. 
+* A browser can thus send a request directly to the worker node's IP at the port `spec.ports.nodePort` 
+* The `spec.ports.nodePort` value must be in the range 30000-32767
+
+> Exposing worker nodes to external traffic is not secure!
+
+# LoadBalancer Service
 
 
