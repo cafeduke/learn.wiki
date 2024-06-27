@@ -8,6 +8,7 @@
 * [Helm][c07]
 * [Volumes][c08]
 * [StatefulSet][c09]
+* [Service][c10]
 
 [c01]: https://github.com/cafeduke/learn/wiki/K8s-Basics
 [c02]: https://github.com/cafeduke/learn/wiki/K8s-Architecture
@@ -18,3 +19,4 @@
 [c07]: https://github.com/cafeduke/learn/wiki/K8s-Helm
 [c08]: https://github.com/cafeduke/learn/wiki/K8s-Volumes
 [c09]: https://github.com/cafeduke/learn/wiki/K8s-StatefulSet
+[c10]: https://github.com/cafeduke/learn/wiki/K8s-Service
