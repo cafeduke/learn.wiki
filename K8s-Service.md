@@ -18,8 +18,7 @@ metadata:
   name: httpd-service
 spec:
   selector:
-    app: httpd
-  type: LoadBalancer
+    app: httpd  
   ports:
     - protocol: TCP    
       name: lb-port             # Optional if only one set of ports are defined      
@@ -87,14 +86,24 @@ if (listPodTag.containsAll(listServiceTag))
 * When array size of `spec.ports` is more than one, the **name** attribute becomes **mandatory**
 * As usual `spec.ports.port` is service's listen port and `spec.ports.targetPort` is service's origin-server port (targeting Deployment's containerPort)
 
-***
-## WIP
-
 # Types of K8s Services
 * ClusterIP Service   (default)
 * Headless Service
 * NotePort Service
 * LoadBalancer Service
 
-# Cluster IP
+# ClusterIP Service
+* This is the default type
+* The listen port configured in `spec.ports.port` is exposed **only inside** the K8s cluster
+* Ingress is the single entry point into the K8s cluster
 * Ingress routing rules will configure the target service name and service port to route the request
+
+# Headless Service
+* In case of Stateful Pods, there is a need for Pod-to-Pod communication bypassing Service
+* Pod replicas are not identical in Stateful Pods 
+  * DB pods are example for Stateful pods
+  * Each DB pod will have its own persistent storage
+  * Only master Stateful pod can write to DB, the worker pod cannot
+  * When a new worker pod is created, the data needs to sync from latest created worker pod
+
+
