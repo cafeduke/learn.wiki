@@ -143,5 +143,33 @@ The default service (ClusterIP) makes the service accessible only within the K8s
 > Exposing worker nodes to external traffic is not secure!
 
 # LoadBalancer Service
+* A service becomes accessible externally **only** though a cloud provider's LoadBalancer (LB)
+* All cloud providers have their own native LB implementation. 
+* This cloud native implementation is used when service type is configured as 'LoadBalancer'
+
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: ms-service-loadbalancer
+spec:
+  type: LoadBalancer
+  selector: 
+    app: micoservice-one
+  ports:
+    - protocol: TCP
+      port: 3200      
+      targetPort: 3000
+      nodePort: 30010
+```
+* A `spec.type` LoadBalancer automatically creates additional services
+  *  ClusterIP service (port 3200) 
+  * NodePort service (port 30010)
+* The NodePort is exposed for each worker node here as well. However, this port is not opened for all traffic. It is only open for the native LB implementation
+* In essence, the native LB implementation becomes the single entry point for external traffic.
+
+> In production, the external traffic is handled by either Ingress or native LB from cloud provider
+
+
 
 
