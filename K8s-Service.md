@@ -85,7 +85,7 @@ if (listPodTag.containsAll(listServiceTag))
 * The service end point is created by adding attributes (name,protocol,port,targetPort) under `spec.ports` array
 * In the above example, two array elements shall be configured under `spec.ports`
 * When array size of `spec.ports` is more than one, the **name** attribute becomes **mandatory**
-* As usual `spec.ports.port` shall be the service listen port and `spec.ports.targetPort` shall be the origin-server port (Deployment's containerPort)
+* As usual `spec.ports.port` is service's listen port and `spec.ports.targetPort` is service's origin-server port (targeting Deployment's containerPort)
 
 ***
 ## WIP
