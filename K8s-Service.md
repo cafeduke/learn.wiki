@@ -88,7 +88,7 @@ if (listPodTag.containsAll(listServiceTag))
 * As usual `spec.ports.port` shall be the service listen port and `spec.ports.targetPort` shall be the origin-server port (Deployment's containerPort)
 
 ***
-<WIP>
+## WIP
 
 # Types of K8s Services
 * ClusterIP Service   (default)
