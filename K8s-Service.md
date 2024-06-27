@@ -76,11 +76,15 @@ if (listPodTag.containsAll(listServiceTag))
 
 # Multi-port Services
 * A Pod can have multiple containers each providing its own containerPort
-* Example: Pod has two containers namely mongo-db-app and mongo-db-exporter
-* mongo-db-app servers database requests. mongo-db-exporter servers logs
-* We want the Deployment to handle two types of clients -- (1) DB clients (2) Log clients
-* This is achieved by creating a Service with to set of ports `spec.ports`
-* When two or more set of ports are created, each set must have a unique name `spec.ports.name`
+* Example: 
+  * Pod has two containers namely mongo-db-app and mongo-db-exporter
+  * mongo-db-app servers database requests. 
+  * mongo-db-exporter servers logs for clients like Prometheus
+  * We want the Deployment to handle two types of clients -- (1) DB clients (2) Log clients
+* Each container that needs a service to front-end it, will need attributes (name,protocol,port,targetPort) under `spec.ports` array
+* For the above example, two array elements shall be defined under `spec.ports`
+* When array size of `spec.ports` is more than one, the name attribute becomes **mandatory**.
+* As usual `spec.ports.port` shall be the service listen port and `spec.ports.targetPort` shall be the origin-server port (Deployment's containerPort)
 
 # Types of K8s Services
 * ClusterIP Service   (default)
